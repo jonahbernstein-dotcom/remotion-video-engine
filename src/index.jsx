@@ -1,0 +1,3 @@
+import React from 'react'; import {registerRoot,Composition,AbsoluteFill,useCurrentFrame,interpolate} from 'remotion';
+const Video=({headline='Render test'})=>{const f=useCurrentFrame();return <AbsoluteFill style={{background:'#101010',color:'#eac65c',justifyContent:'center',alignItems:'center',fontFamily:'sans-serif',fontSize:72,padding:80,textAlign:'center',opacity:interpolate(f,[0,15],[0,1],{extrapolateRight:'clamp'})}}>{headline}</AbsoluteFill>};
+registerRoot(()=> <Composition id="Test" component={Video} durationInFrames={60} fps={30} width={1080} height={1920} defaultProps={{headline:'Render test'}}/>);
